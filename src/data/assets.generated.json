@@ -1,0 +1,512 @@
+{
+  "photos": {
+    "residence-brick-exterior": {
+      "name": "residence-brick-exterior",
+      "widths": [
+        640,
+        1080,
+        1500
+      ],
+      "w": 1500,
+      "h": 998
+    },
+    "residence-brick-courtyard": {
+      "name": "residence-brick-courtyard",
+      "widths": [
+        640,
+        1080,
+        1400
+      ],
+      "w": 1400,
+      "h": 931
+    },
+    "residence-brick-living": {
+      "name": "residence-brick-living",
+      "widths": [
+        640,
+        1080,
+        1500
+      ],
+      "w": 1500,
+      "h": 998
+    },
+    "residence-brick-sitout": {
+      "name": "residence-brick-sitout",
+      "widths": [
+        640,
+        1080,
+        1400
+      ],
+      "w": 1400,
+      "h": 931
+    },
+    "residence-brick-lounge": {
+      "name": "residence-brick-lounge",
+      "widths": [
+        640,
+        1080,
+        1400
+      ],
+      "w": 1400,
+      "h": 931
+    },
+    "residence-brick-dining": {
+      "name": "residence-brick-dining",
+      "widths": [
+        640,
+        1080,
+        1400
+      ],
+      "w": 1400,
+      "h": 931
+    },
+    "residence-brick-shutters": {
+      "name": "residence-brick-shutters",
+      "widths": [
+        640,
+        1080,
+        1400
+      ],
+      "w": 1400,
+      "h": 931
+    },
+    "residence-brick-stair": {
+      "name": "residence-brick-stair",
+      "widths": [
+        640,
+        1080,
+        1500
+      ],
+      "w": 1500,
+      "h": 998
+    },
+    "residence-brick-wall": {
+      "name": "residence-brick-wall",
+      "widths": [
+        640,
+        1080,
+        1500
+      ],
+      "w": 1500,
+      "h": 998
+    },
+    "residence-stone-front": {
+      "name": "residence-stone-front",
+      "widths": [
+        640,
+        1080,
+        1600
+      ],
+      "w": 1600,
+      "h": 736
+    },
+    "residence-stone-elevation": {
+      "name": "residence-stone-elevation",
+      "widths": [
+        640,
+        1080,
+        1600
+      ],
+      "w": 1600,
+      "h": 736
+    },
+    "residence-stone-gate": {
+      "name": "residence-stone-gate",
+      "widths": [
+        640,
+        1080,
+        1600
+      ],
+      "w": 1600,
+      "h": 736
+    },
+    "residence-stone-entrance": {
+      "name": "residence-stone-entrance",
+      "widths": [
+        640,
+        1080,
+        1600
+      ],
+      "w": 1600,
+      "h": 736
+    },
+    "residence-stone-courtyard": {
+      "name": "residence-stone-courtyard",
+      "widths": [
+        640,
+        1080,
+        1600
+      ],
+      "w": 1600,
+      "h": 736
+    },
+    "residence-stone-nadumuttam": {
+      "name": "residence-stone-nadumuttam",
+      "widths": [
+        640,
+        1080,
+        1600
+      ],
+      "w": 1600,
+      "h": 736
+    },
+    "residence-stone-ceiling": {
+      "name": "residence-stone-ceiling",
+      "widths": [
+        640,
+        1080,
+        1600
+      ],
+      "w": 1600,
+      "h": 736
+    },
+    "residence-stone-hall": {
+      "name": "residence-stone-hall",
+      "widths": [
+        640,
+        1080,
+        1600
+      ],
+      "w": 1600,
+      "h": 736
+    },
+    "residence-stone-kitchen": {
+      "name": "residence-stone-kitchen",
+      "widths": [
+        640,
+        1080,
+        1600
+      ],
+      "w": 1600,
+      "h": 736
+    },
+    "residence-stone-kitchen-2": {
+      "name": "residence-stone-kitchen-2",
+      "widths": [
+        640,
+        1080,
+        1600
+      ],
+      "w": 1600,
+      "h": 736
+    }
+  },
+  "videos": {
+    "driveway-charcoal": {
+      "video": "/assets/videos/driveway-charcoal.mp4",
+      "poster": "/assets/videos/driveway-charcoal-poster.jpg",
+      "stills": [
+        {
+          "name": "driveway-charcoal-2",
+          "widths": [
+            480,
+            720
+          ],
+          "w": 720,
+          "h": 1280
+        },
+        {
+          "name": "driveway-charcoal-11",
+          "widths": [
+            480,
+            720
+          ],
+          "w": 720,
+          "h": 1280
+        }
+      ]
+    },
+    "kwa-kuttimoodu-zigzag": {
+      "video": "/assets/videos/kwa-kuttimoodu-zigzag.mp4",
+      "poster": "/assets/videos/kwa-kuttimoodu-zigzag-poster.jpg",
+      "stills": [
+        {
+          "name": "kwa-kuttimoodu-zigzag-1",
+          "widths": [
+            360
+          ],
+          "w": 360,
+          "h": 640
+        },
+        {
+          "name": "kwa-kuttimoodu-zigzag-6",
+          "widths": [
+            360
+          ],
+          "w": 360,
+          "h": 640
+        },
+        {
+          "name": "kwa-kuttimoodu-zigzag-15",
+          "widths": [
+            360
+          ],
+          "w": 360,
+          "h": 640
+        },
+        {
+          "name": "kwa-kuttimoodu-zigzag-21",
+          "widths": [
+            360
+          ],
+          "w": 360,
+          "h": 640
+        }
+      ]
+    },
+    "commercial-red-white": {
+      "video": "/assets/videos/commercial-red-white.mp4",
+      "poster": "/assets/videos/commercial-red-white-poster.jpg",
+      "stills": [
+        {
+          "name": "commercial-red-white-14",
+          "widths": [
+            480,
+            720
+          ],
+          "w": 720,
+          "h": 1280
+        },
+        {
+          "name": "commercial-red-white-21",
+          "widths": [
+            480,
+            720
+          ],
+          "w": 720,
+          "h": 1280
+        },
+        {
+          "name": "commercial-red-white-27",
+          "widths": [
+            480,
+            720
+          ],
+          "w": 720,
+          "h": 1280
+        },
+        {
+          "name": "commercial-red-white-31",
+          "widths": [
+            480,
+            720
+          ],
+          "w": 720,
+          "h": 1280
+        }
+      ]
+    },
+    "grass-joint-slabs": {
+      "video": "/assets/videos/grass-joint-slabs.mp4",
+      "poster": "/assets/videos/grass-joint-slabs-poster.jpg",
+      "stills": [
+        {
+          "name": "grass-joint-slabs-6",
+          "widths": [
+            480,
+            720
+          ],
+          "w": 720,
+          "h": 1280
+        },
+        {
+          "name": "grass-joint-slabs-16",
+          "widths": [
+            480,
+            720
+          ],
+          "w": 720,
+          "h": 1280
+        }
+      ]
+    },
+    "temple-courtyard": {
+      "video": "/assets/videos/temple-courtyard.mp4",
+      "poster": "/assets/videos/temple-courtyard-poster.jpg",
+      "stills": [
+        {
+          "name": "temple-courtyard-3",
+          "widths": [
+            480,
+            720
+          ],
+          "w": 720,
+          "h": 1280
+        },
+        {
+          "name": "temple-courtyard-15",
+          "widths": [
+            480,
+            720
+          ],
+          "w": 720,
+          "h": 1280
+        }
+      ]
+    },
+    "stone-finish-polishing": {
+      "video": "/assets/videos/stone-finish-polishing.mp4",
+      "poster": "/assets/videos/stone-finish-polishing-poster.jpg",
+      "stills": [
+        {
+          "name": "stone-finish-polishing-0",
+          "widths": [
+            480,
+            720
+          ],
+          "w": 720,
+          "h": 1280
+        },
+        {
+          "name": "stone-finish-polishing-15",
+          "widths": [
+            480,
+            720
+          ],
+          "w": 720,
+          "h": 1280
+        }
+      ]
+    },
+    "canopy-chequer": {
+      "video": "/assets/videos/canopy-chequer.mp4",
+      "poster": "/assets/videos/canopy-chequer-poster.jpg",
+      "stills": [
+        {
+          "name": "canopy-chequer-0",
+          "widths": [
+            480,
+            720
+          ],
+          "w": 720,
+          "h": 1280
+        },
+        {
+          "name": "canopy-chequer-3",
+          "widths": [
+            480,
+            720
+          ],
+          "w": 720,
+          "h": 1280
+        },
+        {
+          "name": "canopy-chequer-9",
+          "widths": [
+            480,
+            720
+          ],
+          "w": 720,
+          "h": 1280
+        }
+      ]
+    },
+    "courtyard-red-roof": {
+      "video": "/assets/videos/courtyard-red-roof.mp4",
+      "poster": "/assets/videos/courtyard-red-roof-poster.jpg",
+      "stills": [
+        {
+          "name": "courtyard-red-roof-0",
+          "widths": [
+            480,
+            720
+          ],
+          "w": 720,
+          "h": 1280
+        },
+        {
+          "name": "courtyard-red-roof-3",
+          "widths": [
+            480,
+            720
+          ],
+          "w": 720,
+          "h": 1280
+        }
+      ]
+    }
+  },
+  "designs": {
+    "stone-finish-rectangle-charcoal": {
+      "name": "stone-finish-rectangle-charcoal",
+      "widths": [
+        400,
+        600
+      ],
+      "w": 600,
+      "h": 600
+    },
+    "zigzag-grey-charcoal-band": {
+      "name": "zigzag-grey-charcoal-band",
+      "widths": [
+        400,
+        600
+      ],
+      "w": 600,
+      "h": 600
+    },
+    "zigzag-grey": {
+      "name": "zigzag-grey",
+      "widths": [
+        400,
+        600
+      ],
+      "w": 600,
+      "h": 600
+    },
+    "rectangle-charcoal-red-white": {
+      "name": "rectangle-charcoal-red-white",
+      "widths": [
+        400,
+        600
+      ],
+      "w": 600,
+      "h": 600
+    },
+    "rectangle-grey-red-accent": {
+      "name": "rectangle-grey-red-accent",
+      "widths": [
+        400,
+        600
+      ],
+      "w": 600,
+      "h": 600
+    },
+    "square-slab-grass-joint": {
+      "name": "square-slab-grass-joint",
+      "widths": [
+        400,
+        600
+      ],
+      "w": 600,
+      "h": 600
+    },
+    "chequer-black-white": {
+      "name": "chequer-black-white",
+      "widths": [
+        400,
+        600
+      ],
+      "w": 600,
+      "h": 600
+    },
+    "square-grey-white": {
+      "name": "square-grey-white",
+      "widths": [
+        400,
+        600
+      ],
+      "w": 600,
+      "h": 600
+    },
+    "rectangle-charcoal-driveway": {
+      "name": "rectangle-charcoal-driveway",
+      "widths": [
+        400,
+        600
+      ],
+      "w": 600,
+      "h": 600
+    }
+  }
+}

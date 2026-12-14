@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-ssr
+_drive_raw
+.env
+*.local
+
+# Local Claude settings
+.claude/settings.local.json

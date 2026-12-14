@@ -1,0 +1,135 @@
+@import 'tailwindcss';
+
+/* Manrope variable — latin subset only, self-hosted */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Metric-matched fallback to minimise layout shift while the font loads */
+@font-face {
+  font-family: 'Manrope Fallback';
+  src: local('Arial');
+  size-adjust: 103%;
+  ascent-override: 103%;
+  descent-override: 29%;
+  line-gap-override: 0%;
+}
+
+@theme {
+  --font-sans: 'Manrope', 'Manrope Fallback', ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand — crimson is sampled from the AN Industries logo (#B41E43) */
+  --color-ink: #171a18;
+  --color-charcoal: #202321;
+  --color-graphite: #2b2f2c;
+  --color-paper: #f7f6f2;
+  --color-sand: #ecebe5;
+  --color-stone: #8b8d89;
+  --color-stone-dark: #5e605c;
+  --color-crimson: #b41e43;
+  --color-crimson-deep: #951636;
+  --color-terracotta: #b66d46;
+  --color-wa: #1f9d55;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --animate-hero-rise: hero-rise 1s var(--ease-out-expo) both;
+  --animate-hero-fade: hero-fade 1.2s var(--ease-out-expo) both;
+  --animate-wa-pulse: wa-pulse 2.8s ease-out infinite;
+
+  /* Transform-only (no opacity) so hero text & image count for LCP on first paint */
+  @keyframes hero-rise {
+    from {
+      transform: translateY(22px);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes hero-fade {
+    from {
+      transform: scale(1.06);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes wa-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    70%,
+    100% {
+      transform: scale(1.65);
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-paper font-sans text-charcoal antialiased;
+    font-feature-settings: 'ss01', 'cv01';
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-crimson);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-crimson);
+    outline-offset: 3px;
+  }
+  img,
+  video {
+    max-width: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+  }
+  /* Small uppercase label (footer columns, fact labels, badges) */
+  .eyebrow {
+    @apply text-[0.72rem] font-semibold tracking-[0.18em] uppercase;
+  }
+  .display {
+    @apply font-semibold tracking-[-0.035em];
+    line-height: 0.98;
+  }
+  .hairline {
+    @apply border-charcoal/12;
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+@utility text-pretty {
+  text-wrap: pretty;
+}
