@@ -4,13 +4,14 @@ import { useMemo, useState } from 'react';
 import { Img } from '../components/Img';
 import { Lightbox } from '../components/Lightbox';
 import { WhatsAppIcon } from '../components/icons';
+import { PaverBand } from '../components/paving';
 import { Arrow, Reveal, SectionIntro, btnClass } from '../components/ui';
 import { projects, type ProjectKind } from '../data/content';
 import { useEnquiry } from '../hooks/useEnquiry';
 import { projectEnquiryMessage, whatsappUrl } from '../utils/whatsapp';
 
 /** Editorial order: rows of three tall paving sites interleaved with wide + tall rows. */
-const ORDER = ['AN-P02', 'AN-P01', 'AN-P03', 'AN-P04', 'AN-P09', 'AN-P05', 'AN-P06', 'AN-P08', 'AN-P10', 'AN-P07'];
+const ORDER = ['AN-P01', 'AN-P02', 'AN-P03', 'AN-P08', 'AN-P04', 'AN-P05', 'AN-P07', 'AN-P09', 'AN-P06'];
 const filters: ('All' | ProjectKind)[] = ['All', 'Paving sites', 'Homes'];
 
 export function Projects() {
@@ -29,18 +30,17 @@ export function Projects() {
   };
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="bg-ink py-24 text-white sm:py-32 lg:py-40">
-      <div className="container-x">
+    <section id="projects" aria-labelledby="projects-title" className="bg-ink text-white">
+      <PaverBand recipe={{ pattern: 'zigzag', base: 'grey', accent: 'band' }} rows={5} className="h-20 sm:h-24" reverse />
+      <div className="container-x py-24 sm:py-32 lg:py-36">
         <SectionIntro
           id="projects-title"
-          index="02"
-          label="Our Projects"
           tone="dark"
           title="Our Completed Projects"
           description="Real homes and spaces finished with AN Industries products."
         />
 
-        <Reveal className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-6 lg:mt-16">
+        <Reveal className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-4 lg:mt-16">
           <div role="group" aria-label="Filter projects" className="flex gap-1">
             {filters.map((f) => (
               <button
@@ -48,18 +48,26 @@ export function Projects() {
                 type="button"
                 aria-pressed={filter === f}
                 onClick={() => setFilter(f)}
-                className="border border-white/15 px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-white/75 transition-colors hover:border-white hover:text-white aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-ink"
+                className="relative px-3 py-2.5 text-sm font-semibold whitespace-nowrap text-white/60 transition-colors hover:text-white aria-pressed:text-white"
               >
                 {f}
+                {filter === f && (
+                  <m.span
+                    layoutId="project-filter"
+                    aria-hidden="true"
+                    className="absolute inset-x-3 bottom-0 h-[3px] bg-crimson"
+                    transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                  />
+                )}
               </button>
             ))}
           </div>
-          <p className="text-sm text-white/50">
-            {list.length} projects · <span className="text-white/70">photos &amp; site videos</span>
+          <p className="label text-white/50">
+            {list.length} projects · photos &amp; site videos
           </p>
         </Reveal>
 
-        <ul className="mt-8 grid grid-flow-row-dense grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-12 lg:gap-4">
+        <ul className="mt-8 grid grid-flow-row-dense grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-4 lg:grid-cols-12 lg:gap-x-5 lg:gap-y-12">
           <AnimatePresence mode="popLayout" initial={false}>
             {list.map((p, i) => {
               const wide = p.layout === 'wide';
@@ -83,35 +91,28 @@ export function Projects() {
                       <Img
                         asset={p.cover}
                         alt={p.coverAlt}
-                        sizes={wide ? '(min-width: 1024px) 64vw, 100vw' : '(min-width: 1024px) 31vw, 50vw'}
-                        className="h-full w-full object-cover transition-[transform,filter] duration-[1.4s] ease-out group-hover:scale-[1.05]"
+                        sizes={wide ? '(min-width: 1024px) 92vw, 145vw' : '(min-width: 1024px) 31vw, 50vw'}
+                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                         position={wide ? '50% 50%' : '50% 55%'}
                       />
-                      <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/0 to-black/20" />
-                      <span className="absolute top-3 left-3 flex gap-1.5 sm:top-4 sm:left-4">
-                        <span className="bg-black/55 px-2.5 py-1.5 text-[0.65rem] font-semibold tracking-[0.14em] uppercase backdrop-blur">
-                          {p.ref}
-                        </span>
+                      <span className="absolute top-2.5 left-2.5 flex">
                         {hasVideo ? (
-                          <span className="flex items-center gap-1 bg-crimson px-2.5 py-1.5 text-[0.65rem] font-semibold tracking-[0.14em] uppercase">
-                            <Play className="size-3 fill-current" aria-hidden="true" /> Video
+                          <span className="glass-dark label flex items-center gap-1.5 rounded-[3px] px-2.5 py-1.5 text-[0.62rem] text-white">
+                            <Play className="size-3 fill-crimson text-crimson" aria-hidden="true" /> Site video
                           </span>
                         ) : (
-                          <span className="flex items-center gap-1 bg-black/55 px-2.5 py-1.5 text-[0.65rem] font-semibold tracking-[0.14em] uppercase backdrop-blur">
-                            <Images className="size-3" aria-hidden="true" /> {p.media.length}
+                          <span className="glass-dark label flex items-center gap-1.5 rounded-[3px] px-2.5 py-1.5 text-[0.62rem] text-white">
+                            <Images className="size-3" aria-hidden="true" /> {p.media.length} photos
                           </span>
                         )}
                       </span>
-                      <span className="absolute inset-x-0 bottom-0 p-3 sm:p-6">
-                        <span className="eyebrow block text-[0.6rem] text-white/60 sm:text-[0.68rem]">{p.kind}</span>
-                        <span className="mt-1.5 block text-[0.95rem] leading-snug font-semibold tracking-[-0.01em] sm:text-xl">
-                          {p.title}
-                        </span>
-                        <span className="mt-3 hidden items-center gap-2 text-sm font-semibold text-white/0 transition-colors duration-500 group-hover:text-white sm:flex">
-                          View project
-                          <span aria-hidden="true" className="h-px w-6 bg-current transition-[width] duration-500 group-hover:w-10" />
-                        </span>
-                      </span>
+                    </span>
+                    <span className="mt-3 flex items-baseline justify-between gap-3 border-t border-white/15 pt-2.5">
+                      <span className="label text-white/50">{p.ref}</span>
+                      <span className="label text-[0.62rem] text-white/40">{p.kind}</span>
+                    </span>
+                    <span className="mt-1.5 block text-[0.95rem] leading-snug font-semibold group-hover:underline sm:text-xl">
+                      {p.title}
                     </span>
                   </button>
                 </m.li>

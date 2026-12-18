@@ -17,7 +17,7 @@ import { Arrow, btnClass } from './ui';
 type Status = 'idle' | 'submitting' | 'done';
 
 const fieldBase =
-  'block w-full border bg-white px-4 py-3.5 text-base text-ink placeholder:text-stone/80 transition-colors outline-none focus:border-ink focus:ring-0';
+  'block w-full rounded-[3px] border bg-white px-4 py-3.5 text-base text-ink placeholder:text-stone/80 transition-colors outline-none focus:border-ink focus:ring-0';
 
 export function EnquiryForm() {
   const { product, setProduct, reference, clearReference } = useEnquiry();
@@ -115,7 +115,7 @@ export function EnquiryForm() {
   const borderFor = (k: keyof EnquiryData) => (errors[k] ? 'border-crimson' : 'border-charcoal/15 hover:border-charcoal/35');
 
   return (
-    <div id="enquiry-form" className="relative scroll-mt-28 bg-white p-6 ring-1 ring-charcoal/10 sm:p-10">
+    <div id="enquiry-form" className="relative scroll-mt-28 bg-paper p-6 text-charcoal sm:p-10">
       <AnimatePresence mode="wait" initial={false}>
         {status !== 'done' ? (
           <m.form
@@ -130,14 +130,14 @@ export function EnquiryForm() {
             className="grid gap-6"
           >
             <div className="flex items-baseline justify-between gap-4">
-              <h3 className="text-2xl font-semibold tracking-[-0.025em] text-ink">Request a quotation</h3>
-              <span className="text-xs text-stone-dark">All fields required</span>
+              <h3 className="wide text-2xl font-bold tracking-[-0.025em] text-ink">Request a quotation</h3>
+              <span className="label text-[0.62rem] text-stone-dark">All fields required</span>
             </div>
 
             {reference && (
               <div className="flex items-start justify-between gap-3 border border-crimson/25 bg-crimson/[0.04] px-4 py-3 text-sm">
                 <p>
-                  <span className="eyebrow block text-[0.62rem] text-crimson">Enquiring about</span>
+                  <span className="label block text-[0.62rem] text-crimson">Enquiring about</span>
                   <span className="mt-1 block font-medium text-ink">{reference}</span>
                 </p>
                 <button
@@ -179,7 +179,7 @@ export function EnquiryForm() {
                 <label htmlFor="enq-mobile" className="mb-2 block text-sm font-semibold text-charcoal">
                   Mobile Number
                 </label>
-                <div className={`flex border bg-white transition-colors focus-within:border-ink ${borderFor('mobile')}`}>
+                <div className={`flex rounded-[3px] border bg-white transition-colors focus-within:border-ink ${borderFor('mobile')}`}>
                   <span className="flex items-center border-r border-charcoal/10 px-3.5 text-base font-medium text-stone-dark select-none">
                     +91
                   </span>
@@ -239,7 +239,7 @@ export function EnquiryForm() {
                 {PRODUCT_OPTIONS.map((opt, i) => (
                   <label
                     key={opt}
-                    className={`group relative flex cursor-pointer items-center gap-3 border px-4 py-3.5 text-[0.95rem] font-medium transition-colors has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-crimson ${
+                    className={`group relative flex cursor-pointer items-center gap-3 rounded-[3px] border bg-white px-4 py-3.5 text-[0.95rem] font-medium transition-colors has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-crimson ${
                       errors.product ? 'border-crimson' : 'border-charcoal/15 hover:border-charcoal/40'
                     }`}
                   >

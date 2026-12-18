@@ -11,17 +11,22 @@
     "typecheck": "tsc -b"
   },
   "dependencies": {
+    "@react-three/fiber": "^9.8.2",
     "framer-motion": "^15.0.2",
+    "gsap": "^3.15.1",
     "lucide-react": "^1.91.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
-    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.1",
     "ffmpeg-static": "^5.3.0",
     "sharp": "^0.35.6",

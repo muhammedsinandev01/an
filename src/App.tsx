@@ -7,6 +7,8 @@ import { Contact } from './sections/Contact';
 import { FAQ } from './sections/FAQ';
 import { Hero } from './sections/Hero';
 import { Products } from './sections/Products';
+import { Planner } from './sections/Planner';
+import { Process } from './sections/Process';
 import { Projects } from './sections/Projects';
 import { Reviews } from './sections/Reviews';
 import { WhyChooseUs } from './sections/WhyChooseUs';
@@ -22,7 +24,9 @@ export default function App() {
           <main id="main">
             <Hero />
             <Products />
+            <Planner />
             <Projects />
+            <Process />
             <WhyChooseUs />
             <Reviews />
             <FAQ />

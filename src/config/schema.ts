@@ -75,7 +75,7 @@ export function buildJsonLd(siteUrl: string) {
       brand: { '@id': orgId },
       manufacturer: { '@id': orgId },
       category: 'Interlocking concrete pavers',
-      image: `${siteUrl}/assets/sites/kwa-kuttimoodu-zigzag-6-720.webp`,
+      image: `${siteUrl}/assets/sites/commercial-red-white-2-720.webp`,
     },
     {
       '@type': 'Product',
@@ -86,7 +86,7 @@ export function buildJsonLd(siteUrl: string) {
       brand: { '@id': orgId },
       manufacturer: { '@id': orgId },
       category: 'Exterior floor tiles',
-      image: `${siteUrl}/assets/sites/grass-joint-slabs-6-720.webp`,
+      image: `${siteUrl}/assets/sites/grass-joint-slabs-0-720.webp`,
     },
   ];
 

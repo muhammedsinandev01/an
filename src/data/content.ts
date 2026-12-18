@@ -37,12 +37,93 @@ export const nav = [
   { label: 'Contact', href: '#contact' },
 ];
 
-/* ───────────────────────── Hero ───────────────────────── */
-export const hero = {
-  image: still('driveway-charcoal', 1),
-  imageAlt: 'Charcoal interlock pavers laid on a residential driveway in Thiruvananthapuram by AN Industries',
-  loop: '/assets/videos/hero-loop.mp4',
-};
+/* ───────────────────────── Process ─────────────────────────
+ * The first three steps are 3D illustrations (labelled as such on the page); the rest are site photos. */
+export interface ProcessStep {
+  name: string;
+  text: string;
+  img: string;
+  kind: 'render' | 'photo';
+  alt: string;
+}
+export const processSteps: ProcessStep[] = [
+  {
+    name: 'Mix',
+    text: 'Cement, sand, stone aggregate and colour pigment are brought together in one mix.',
+    img: 'process-mix',
+    kind: 'render',
+    alt: 'Illustration of aggregate, sand and red pigment ready for mixing',
+  },
+  {
+    name: 'Mould',
+    text: 'The mix fills a shaped mould. The mould gives each block its slate face, its edges and its scored joint.',
+    img: 'process-mould',
+    kind: 'render',
+    alt: 'Illustration of a steel mould lifting away from a new paver',
+  },
+  {
+    name: 'Cure',
+    text: 'New blocks are stacked and left to harden before they go out to site.',
+    img: 'process-cure',
+    kind: 'render',
+    alt: 'Illustration of stacked pavers curing on a pallet',
+  },
+  {
+    name: 'Prepare the base',
+    text: 'On site, the ground is levelled and a bed of crushed stone is spread over it.',
+    img: 'base',
+    kind: 'photo',
+    alt: 'Crushed stone base being spread in front of a home, with pavers stacked alongside',
+  },
+  {
+    name: 'Lay',
+    text: 'Blocks are set by hand, one against the next, and tapped level.',
+    img: 'grass-laying',
+    kind: 'photo',
+    alt: 'A craftsman tapping slabs into place, with grass strips set between them',
+  },
+  {
+    name: 'Polish',
+    text: 'The finished surface is polished by hand to bring up its colour.',
+    img: 'polish',
+    kind: 'photo',
+    alt: 'A hand polishing a slate-faced paver, turning it from grey to deep charcoal',
+  },
+];
+
+/* ───────────────────────── Applications ───────────────────────── */
+export const applications = [
+  {
+    name: 'Courtyards',
+    text: 'An even, hard-wearing surface around the home.',
+    img: 'villa-verandah',
+    alt: 'Charcoal pavers meeting the verandah of a traditional home in Thiruvananthapuram',
+  },
+  {
+    name: 'Car porches',
+    text: 'Pattern and grip where the car comes in.',
+    img: 'home-porch',
+    alt: 'Large slate-faced slabs leading into a covered car porch',
+  },
+  {
+    name: 'Driveways',
+    text: 'One continuous surface from gate to door.',
+    img: 'driveway-slab',
+    alt: 'A paved driveway curving between trees towards a house',
+  },
+  {
+    name: 'Temples and institutions',
+    text: 'Wide open grounds, laid in a steady pattern.',
+    img: 'temple-wide',
+    alt: 'Grey paving with red accent blocks across temple grounds',
+  },
+  {
+    name: 'Commercial forecourts',
+    text: 'Clear lines and colour in front of the building.',
+    img: 'forecourt',
+    alt: 'Charcoal paving with red and white lines in front of a glass-fronted commercial building',
+  },
+];
 
 /* ───────────────────────── Products ───────────────────────── */
 export type ProductId = 'Interlock Pavers' | 'Exterior Tiles';
@@ -62,8 +143,8 @@ export const products: {
     title: 'Interlock Pavers',
     description: 'Neat, interlocking blocks in a choice of patterns and colours.',
     idealFor: ['Car porches', 'Courtyards', 'Driveways', 'Walkways', 'Parking areas'],
-    image: still('kwa-kuttimoodu-zigzag', 3),
-    alt: 'Interlock pavers in Thiruvananthapuram by AN Industries — zig-zag pattern in grey with a charcoal band',
+    image: still('commercial-red-white', 2),
+    alt: 'Interlock pavers in Thiruvananthapuram by AN Industries — charcoal rectangular pavers with red and white accent dashes',
   },
   {
     id: 'Exterior Tiles',
@@ -81,7 +162,7 @@ export const products: {
  * Labels describe the visible pattern and colour only; replace with
  * catalogue names/codes when the official catalogue is available.
  */
-export type DesignShape = 'Rectangular' | 'Zig-zag' | 'Square & slab';
+export type DesignShape = 'Rectangular' | 'Square & slab';
 
 export interface Design {
   ref: string;
@@ -93,14 +174,11 @@ export interface Design {
 
 export const designs: Design[] = [
   { ref: 'AN-D01', label: 'Rectangular', shape: 'Rectangular', colours: 'Charcoal', image: design('rectangle-charcoal-driveway') },
-  { ref: 'AN-D02', label: 'Zig-zag', shape: 'Zig-zag', colours: 'Light grey', image: design('zigzag-grey-charcoal-band') },
-  { ref: 'AN-D03', label: 'Rectangular, accent dashes', shape: 'Rectangular', colours: 'Charcoal with red & white', image: design('rectangle-charcoal-red-white') },
-  { ref: 'AN-D04', label: 'Square slab, grass joints', shape: 'Square & slab', colours: 'Grey', image: design('square-slab-grass-joint') },
-  { ref: 'AN-D05', label: 'Stone-finish rectangular', shape: 'Rectangular', colours: 'Charcoal, polished', image: design('stone-finish-rectangle-charcoal') },
-  { ref: 'AN-D06', label: 'Rectangular, stepped pattern', shape: 'Rectangular', colours: 'White, grey & charcoal', image: design('chequer-black-white') },
-  { ref: 'AN-D07', label: 'Zig-zag, two-tone', shape: 'Zig-zag', colours: 'Grey & charcoal', image: design('zigzag-grey') },
-  { ref: 'AN-D08', label: 'Rectangular, accent blocks', shape: 'Rectangular', colours: 'Grey with red', image: design('rectangle-grey-red-accent') },
-  { ref: 'AN-D09', label: 'Rectangular, mixed', shape: 'Rectangular', colours: 'Grey & white', image: design('square-grey-white') },
+  { ref: 'AN-D02', label: 'Rectangular, accent dashes', shape: 'Rectangular', colours: 'Charcoal with red & white', image: design('rectangle-charcoal-red-white') },
+  { ref: 'AN-D03', label: 'Square slab, grass joints', shape: 'Square & slab', colours: 'Grey', image: design('square-slab-grass-joint') },
+  { ref: 'AN-D04', label: 'Stone-finish rectangular', shape: 'Rectangular', colours: 'Charcoal, polished', image: design('stone-finish-rectangle-charcoal') },
+  { ref: 'AN-D05', label: 'Rectangular, stepped pattern', shape: 'Rectangular', colours: 'White, grey & charcoal', image: design('chequer-black-white') },
+  { ref: 'AN-D06', label: 'Rectangular, accent blocks', shape: 'Rectangular', colours: 'Grey with red', image: design('rectangle-grey-red-accent') },
 ];
 
 export const designAlt = (d: Design) => `${d.label} interlock paver design in ${d.colours.toLowerCase()} by AN Industries`;
@@ -155,21 +233,6 @@ export const projects: Project[] = [
   },
   {
     ref: 'AN-P02',
-    title: 'Water treatment plant, Kuttimoodu',
-    kind: 'Paving sites',
-    summary: 'Zig-zag interlock with a contrasting charcoal band across the approach and yards.',
-    cover: still('kwa-kuttimoodu-zigzag', 2),
-    coverAlt: 'Zig-zag interlock paving with charcoal band at a water treatment plant, Kuttimoodu',
-    layout: 'tall',
-    media: [
-      videoMedia('kwa-kuttimoodu-zigzag', 2, 'Video: zig-zag interlock paving at a water treatment plant'),
-      stillMedia('kwa-kuttimoodu-zigzag', 0, 'Kerala Water Authority signboard at the Kuttimoodu water treatment plant'),
-      stillMedia('kwa-kuttimoodu-zigzag', 1, 'Zig-zag interlock being compacted on site'),
-      stillMedia('kwa-kuttimoodu-zigzag', 3, 'Zig-zag interlock with charcoal band beside a residence'),
-    ],
-  },
-  {
-    ref: 'AN-P03',
     title: 'Commercial forecourt, red & white accents',
     kind: 'Paving sites',
     summary: 'Charcoal pavers with red and white dashes to mark out a commercial frontage.',
@@ -184,7 +247,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    ref: 'AN-P04',
+    ref: 'AN-P03',
     title: 'Courtyard, square slabs with grass joints',
     kind: 'Paving sites',
     summary: 'Large grey slabs set on a grid with grass joints for a soft, open courtyard.',
@@ -197,7 +260,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    ref: 'AN-P05',
+    ref: 'AN-P04',
     title: 'Temple courtyard, grey with red accents',
     kind: 'Paving sites',
     summary: 'Grey rectangular pavers lifted with red accent blocks around a temple.',
@@ -210,7 +273,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    ref: 'AN-P06',
+    ref: 'AN-P05',
     title: 'Home frontage, stone-finish charcoal',
     kind: 'Paving sites',
     summary: 'Stone-finish rectangular pavers, polished on site for a deep charcoal tone.',
@@ -223,21 +286,21 @@ export const projects: Project[] = [
     ],
   },
   {
-    ref: 'AN-P07',
+    ref: 'AN-P06',
     title: 'Covered terrace, stepped pattern',
     kind: 'Paving sites',
     summary: 'White, grey and charcoal blocks in a stepped pattern under a canopy.',
-    cover: design('chequer-black-white'),
+    cover: still('canopy-chequer', 0),
     coverAlt: 'Exterior tiles in a stepped white, grey and charcoal pattern under a canopy',
     layout: 'tall',
     media: [
       videoMedia('canopy-chequer', 0, 'Video: covered terrace paving and the groundwork beneath it'),
       { type: 'image', image: design('chequer-black-white'), alt: 'Stepped pattern in white, grey and charcoal blocks' },
-      stillMedia('canopy-chequer', 2, 'Base preparation before laying'),
+      stillMedia('canopy-chequer', 1, 'Base preparation before laying'),
     ],
   },
   {
-    ref: 'AN-P08',
+    ref: 'AN-P07',
     title: 'Courtyard home, charcoal paving',
     kind: 'Paving sites',
     summary: 'A wide charcoal courtyard around a traditional red-roofed home.',
@@ -250,7 +313,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    ref: 'AN-P09',
+    ref: 'AN-P08',
     title: 'Residence with brick-finish walls',
     kind: 'Homes',
     summary: 'A finished home photographed inside and out.',
@@ -270,7 +333,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    ref: 'AN-P10',
+    ref: 'AN-P09',
     title: 'Residence with stone-clad pillars',
     kind: 'Homes',
     summary: 'A Kerala-style home with stone-clad pillars, courtyard and compound wall.',

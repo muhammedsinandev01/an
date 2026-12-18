@@ -3,17 +3,20 @@ import { site } from '../config/site';
 import { nav } from '../data/content';
 import { telUrl, whatsappUrl } from '../utils/whatsapp';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from './icons';
+import { Mark } from './Mark';
+import { PaverBand } from './paving';
 
 export function Footer() {
   const year = 2026;
   return (
     <footer className="bg-ink pb-28 text-white sm:pb-10" aria-labelledby="footer-title">
+      <PaverBand recipe={{ pattern: 'rectangular', base: 'charcoal', accent: 'none' }} rows={3} className="h-12" />
       <div className="container-x">
         {/* CTA band */}
         <div className="flex flex-col items-start justify-between gap-8 border-b border-white/10 py-16 lg:flex-row lg:items-end lg:py-20">
-          <p className="display max-w-3xl text-balance text-[2.2rem] sm:text-5xl lg:text-6xl">
+          <p className="display max-w-3xl text-balance text-[2rem] sm:text-5xl lg:text-[3.6rem]">
             Planning a driveway, porch or courtyard?
-            <span className="text-white/60"> Talk to the people who make the pavers.</span>
+            <span className="text-white/45"> Talk to the people who make the pavers.</span>
           </p>
           <a
             href="#contact"
@@ -27,11 +30,9 @@ export function Footer() {
         <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <div className="flex items-center gap-3">
-              <span className="grid size-14 place-items-center bg-paper">
-                <img src="/assets/logo/an-industries-logo.webp" alt="" width={175} height={150} loading="lazy" className="h-9 w-auto" />
-              </span>
+              <Mark className="h-14 w-auto shrink-0 text-white" />
               <div>
-                <p id="footer-title" className="text-lg font-bold tracking-[0.08em]">
+                <p id="footer-title" className="wide text-lg font-extrabold tracking-[0.04em]">
                   AN INDUSTRIES
                 </p>
                 <p className="text-sm text-white/55">{site.tagline}</p>
@@ -45,7 +46,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-6">
-            <p className="eyebrow text-white/60">Explore</p>
+            <p className="label text-white/60">Explore</p>
             <ul className="mt-5 grid gap-2.5">
               {nav.map((n) => (
                 <li key={n.href}>
@@ -58,7 +59,7 @@ export function Footer() {
           </nav>
 
           <div className="lg:col-span-3">
-            <p className="eyebrow text-white/60">Contact</p>
+            <p className="label text-white/60">Contact</p>
             <ul className="mt-5 grid gap-3">
               {site.phones.map((p) => (
                 <li key={p.e164}>
@@ -88,7 +89,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <p className="eyebrow text-white/60">Follow</p>
+            <p className="label text-white/60">Follow</p>
             <ul className="mt-5 grid gap-3">
               <li>
                 <a href={site.social.instagram.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 text-white/85 hover:text-white">

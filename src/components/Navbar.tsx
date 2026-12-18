@@ -6,23 +6,41 @@ import { nav } from '../data/content';
 import { useScrolled, useScrollLock } from '../hooks/useScrolled';
 import { telUrl, whatsappUrl } from '../utils/whatsapp';
 import { WhatsAppIcon } from './icons';
+import { Mark } from './Mark';
 import { Arrow, btnClass } from './ui';
 
-function Logo({ className = '' }: { className?: string }) {
+function Logo({ light = false }: { light?: boolean }) {
   return (
-    <a href="#top" className={`group flex items-center gap-3 ${className}`}>
-      <span className="grid size-12 place-items-center bg-paper ring-1 ring-charcoal/10 transition-transform duration-500 group-hover:-translate-y-0.5">
-        <img src="/assets/logo/an-industries-logo.webp" alt="" width={175} height={150} className="h-8 w-auto" />
-      </span>
+    <a href="#top" className="group flex items-center gap-3">
+      <Mark
+        className={`h-10 w-auto shrink-0 transition-[color,transform] duration-300 ease-out group-hover:-translate-y-0.5 ${
+          light ? 'text-white' : 'text-crimson'
+        }`}
+      />
       <span className="leading-none">
-        <span className="block text-[0.95rem] font-bold tracking-[0.08em] whitespace-nowrap">AN INDUSTRIES</span>
-        <span className="mt-1 block text-[0.64rem] font-medium tracking-[0.16em] whitespace-nowrap uppercase opacity-60">
-          Panavoor{site.established ? ` · Since ${site.established}` : ''}
+        <span className={`wide block text-[0.95rem] font-extrabold tracking-[0.04em] whitespace-nowrap ${light ? 'text-white' : 'text-ink'}`}>
+          AN INDUSTRIES
+        </span>
+        <span className={`label mt-1 block text-[0.6rem] whitespace-nowrap ${light ? 'text-white/55' : 'text-stone-dark'}`}>
+          Panavoor{site.established ? ` · Est. ${site.established}` : ''}
         </span>
         <span className="sr-only"> — back to top</span>
       </span>
     </a>
   );
+}
+
+/** True while the dark 3D hero sits under the navbar. */
+function useOverHero() {
+  const [over, setOver] = useState(true);
+  useEffect(() => {
+    const el = document.getElementById('top');
+    if (!el) return setOver(false);
+    const io = new IntersectionObserver(([e]) => setOver(e.isIntersecting), { rootMargin: '0px 0px -94% 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return over;
 }
 
 function useActiveSection() {
@@ -43,9 +61,10 @@ function useActiveSection() {
 }
 
 export function Navbar() {
-  const scrolled = useScrolled(40);
+  const scrolled = useScrolled(24);
   const [open, setOpen] = useState(false);
   const active = useActiveSection();
+  const dark = useOverHero();
   useScrollLock(open);
 
   useEffect(() => {
@@ -54,52 +73,63 @@ export function Navbar() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const solid = scrolled && !open;
-
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,color,box-shadow,backdrop-filter] duration-500 ${
-          solid
-            ? 'bg-paper/90 text-ink shadow-[0_1px_0_rgba(32,35,33,0.08)] backdrop-blur-xl'
-            : 'bg-transparent text-white'
-        }`}
+        className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-500 ${
+          dark ? 'border-white/10 bg-ink/35' : 'border-white/60 bg-paper/80'
+        } ${scrolled && !dark ? 'shadow-[0_1px_0_rgba(38,40,43,0.14)]' : ''}`}
       >
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-paper focus:px-4 focus:py-2 focus:text-ink"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
         >
           Skip to content
         </a>
-        <div className={`container-x flex items-center justify-between transition-[height] duration-500 ${solid ? 'h-[4.5rem]' : 'h-20 lg:h-24'}`}>
-          <Logo />
+        <div className="container-x flex h-[4.5rem] items-center justify-between">
+          <Logo light={dark} />
 
           <nav aria-label="Main" className="hidden xl:block">
             <ul className="flex items-center gap-1">
-              {nav.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    aria-current={active === item.href ? 'true' : undefined}
-                    className="group relative px-3.5 py-2 text-[0.9rem] font-medium transition-opacity hover:opacity-100 aria-[current]:opacity-100 opacity-75"
-                  >
-                    {item.label}
-                    <span
-                      aria-hidden="true"
-                      className={`absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-crimson transition-transform duration-500 ease-out ${
-                        active === item.href ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+              {nav.map((item) => {
+                const on = active === item.href;
+                return (
+                  <li key={item.href} className="relative">
+                    <a
+                      href={item.href}
+                      aria-current={on ? 'true' : undefined}
+                      className={`block px-3.5 py-2 text-[0.92rem] font-medium transition-colors ${
+                        dark
+                          ? on
+                            ? 'text-white'
+                            : 'text-white/65 hover:text-white'
+                          : on
+                            ? 'text-ink'
+                            : 'text-stone-dark hover:text-ink'
                       }`}
-                    />
-                  </a>
-                </li>
-              ))}
+                    >
+                      {item.label}
+                    </a>
+                    {on && (
+                      <m.span
+                        layoutId="nav-block"
+                        aria-hidden="true"
+                        className="absolute -bottom-1 left-1/2 h-1.5 w-3 -translate-x-1/2 bg-crimson"
+                        transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                      />
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
           <div className="flex items-center gap-2">
             <a
               href={telUrl(site.phones[0].e164)}
-              className="hidden items-center gap-2 px-3 py-2 text-[0.9rem] font-medium opacity-80 transition-opacity hover:opacity-100 lg:flex"
+              className={`hidden items-center gap-2 px-3 py-2 text-[0.92rem] font-semibold tabular-nums transition-colors lg:flex ${
+                dark ? 'text-white hover:text-white/75' : 'text-ink hover:text-crimson'
+              }`}
             >
               <Phone className="size-4" strokeWidth={1.75} aria-hidden="true" />
               {site.phones[0].display}
@@ -115,9 +145,9 @@ export function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
-              className="relative z-[60] grid size-12 place-items-center xl:hidden"
+              className={`relative z-[60] grid size-11 place-items-center xl:hidden ${dark ? 'text-white' : 'text-ink'}`}
             >
-              {open ? <X className="size-6 text-white" /> : <Menu className="size-6" />}
+              <Menu className="size-6" />
             </button>
           </div>
         </div>
@@ -130,43 +160,46 @@ export function Navbar() {
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
-            className="fixed inset-0 z-[55] flex flex-col bg-ink text-white xl:hidden"
+            className="fixed inset-0 z-[60] flex flex-col bg-ink/75 text-white backdrop-blur-2xl backdrop-saturate-150 xl:hidden"
             initial={{ clipPath: 'inset(0 0 100% 0)' }}
             animate={{ clipPath: 'inset(0 0 0% 0)' }}
             exit={{ clipPath: 'inset(0 0 100% 0)' }}
-            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
           >
-            <div className="container-x flex h-20 items-center">
-              <Logo />
+            <div className="container-x flex h-[4.5rem] items-center justify-between">
+              <Logo light />
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close menu"
+                className="grid size-11 place-items-center text-white"
+              >
+                <X className="size-6" />
+              </button>
             </div>
-            <nav aria-label="Mobile" className="container-x flex-1 overflow-y-auto pt-6">
-              <ul className="border-t border-white/10">
+            <nav aria-label="Mobile" className="container-x flex-1 overflow-y-auto pt-4">
+              <ul className="border-t border-white/12">
                 {nav.map((item, i) => (
                   <m.li
                     key={item.href}
-                    initial={{ opacity: 0, y: 18 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.25 + i * 0.05, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                    className="border-b border-white/10"
+                    initial={{ opacity: 0, x: -16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.2 + i * 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                    className="border-b border-white/12"
                   >
                     <a
                       href={item.href}
                       onClick={() => setOpen(false)}
-                      className="flex items-baseline justify-between py-4 text-[1.85rem] font-semibold tracking-[-0.03em]"
+                      className="wide flex items-center justify-between py-4 text-[clamp(1.4rem,6.5vw,1.9rem)] font-bold tracking-[-0.03em]"
                     >
                       {item.label}
-                      <span className="text-xs font-medium tracking-[0.18em] text-white/60">0{i + 1}</span>
+                      <span className="label text-white/45">0{i + 1}</span>
                     </a>
                   </m.li>
                 ))}
               </ul>
             </nav>
-            <m.div
-              className="container-x grid gap-3 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:grid-cols-2"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-            >
+            <div className="container-x grid gap-2 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:grid-cols-2">
               <a href="#contact" onClick={() => setOpen(false)} className={btnClass('primary')}>
                 Get a Quote <Arrow />
               </a>
@@ -176,7 +209,7 @@ export function Navbar() {
               <a href={telUrl(site.phones[0].e164)} className={btnClass('outline-light', 'sm:col-span-2')}>
                 <Phone className="size-4" aria-hidden="true" /> Call {site.phones[0].display}
               </a>
-            </m.div>
+            </div>
           </m.div>
         )}
       </AnimatePresence>

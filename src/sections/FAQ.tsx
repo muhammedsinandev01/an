@@ -2,7 +2,7 @@ import { m } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import { useId, useState } from 'react';
 import { WhatsAppIcon } from '../components/icons';
-import { ButtonLink, Reveal } from '../components/ui';
+import { ButtonLink, Reveal, SplitText } from '../components/ui';
 import { faqs } from '../data/faq';
 import { whatsappUrl } from '../utils/whatsapp';
 
@@ -12,15 +12,11 @@ export function FAQ() {
   const uid = useId();
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="border-t border-charcoal/10 bg-paper py-24 sm:py-32 lg:py-40">
+    <section id="faq" aria-labelledby="faq-title" className="bg-concrete py-24 sm:py-32 lg:py-36">
       <div className="container-x grid gap-12 lg:grid-cols-12">
-        <Reveal className="lg:col-span-4">
-          <p className="eyebrow flex items-center gap-3 text-stone-dark">
-            <span className="text-crimson">05</span>
-            FAQ
-          </p>
-          <h2 id="faq-title" className="display mt-5 text-balance text-[2.4rem] text-ink sm:text-5xl lg:text-[3.4rem]">
-            Frequently Asked Questions
+        <Reveal className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+          <h2 id="faq-title" className="display text-balance text-[2.3rem] text-ink sm:text-5xl lg:text-[3.2rem]">
+            <SplitText text="Frequently Asked Questions" />
           </h2>
           <p className="mt-6 max-w-sm text-pretty text-stone-dark">Can’t find your answer? Ask us directly.</p>
           <ButtonLink href={whatsappUrl()} external variant="outline-dark" className="mt-6">
@@ -29,13 +25,13 @@ export function FAQ() {
         </Reveal>
 
         <div className="lg:col-span-7 lg:col-start-6">
-          <ul className="border-t border-charcoal/15">
+          <ul className="border-t border-charcoal/25">
             {faqs.map((f, i) => {
               const isOpen = open === i;
               const btnId = `${uid}-q${i}`;
               const panelId = `${uid}-a${i}`;
               return (
-                <li key={f.q} className="border-b border-charcoal/15">
+                <li key={f.q} className="border-b border-charcoal/25">
                   <h3>
                     <button
                       id={btnId}
@@ -45,14 +41,14 @@ export function FAQ() {
                       onClick={() => setOpen(isOpen ? null : i)}
                       className="group flex w-full items-start gap-5 py-6 text-left sm:py-7"
                     >
-                      <span className="mt-1 w-7 shrink-0 text-sm font-semibold tabular-nums text-stone-dark">0{i + 1}</span>
+                      <span className="label mt-1.5 w-7 shrink-0 text-stone-dark">0{i + 1}</span>
                       <span className="flex-1 text-lg font-semibold tracking-[-0.015em] text-ink transition-colors group-hover:text-crimson sm:text-xl">
                         {f.q}
                       </span>
                       <span
                         aria-hidden="true"
-                        className={`grid size-9 shrink-0 place-items-center border transition-all duration-500 ${
-                          isOpen ? 'rotate-45 border-crimson bg-crimson text-white' : 'border-charcoal/20 text-charcoal'
+                        className={`grid size-9 shrink-0 place-items-center rounded-[3px] border transition-all duration-300 ${
+                          isOpen ? 'rotate-45 border-charcoal bg-charcoal text-white' : 'border-charcoal/25 text-charcoal'
                         }`}
                       >
                         <Plus className="size-4" />

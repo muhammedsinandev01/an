@@ -7,3 +7,4 @@ _drive_raw
 
 # Local Claude settings
 .claude/settings.local.json
+.playwright-mcp/

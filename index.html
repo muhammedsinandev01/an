@@ -10,7 +10,7 @@
     />
     <link rel="canonical" href="%SITE_URL%/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#171A18" />
+    <meta name="theme-color" content="#17181A" />
     <meta name="format-detection" content="telephone=no" />
 
     <meta name="geo.region" content="IN-KL" />
@@ -44,16 +44,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- LCP: hero still (mobile + desktop share the same portrait frame) -->
-    <link
-      rel="preload"
-      as="image"
-      type="image/avif"
-      href="/assets/sites/driveway-charcoal-11-720.avif"
-      imagesrcset="/assets/sites/driveway-charcoal-11-480.avif 480w, /assets/sites/driveway-charcoal-11-720.avif 720w"
-      imagesizes="(min-width: 1024px) 34vw, 100vw"
-      fetchpriority="high"
-    />
+    <!-- LCP: still of the 3D hero block (landscape / portrait) -->
+    <link rel="preload" as="image" type="image/webp" href="/assets/hero/hero-product.webp" media="(min-aspect-ratio: 9/10)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href="/assets/hero/hero-product-p.webp" media="(max-aspect-ratio: 9/10)" fetchpriority="high" />
 
     <!--JSON_LD-->
   </head>

@@ -77,7 +77,7 @@ export function Lightbox({ open, items, index, onIndex, onClose, title, eyebrow,
           role="dialog"
           aria-modal="true"
           aria-label={title}
-          className="fixed inset-0 z-[70] flex flex-col bg-ink/[0.97] text-white backdrop-blur-sm lg:flex-row"
+          className="fixed inset-0 z-[70] flex flex-col bg-ink/80 text-white backdrop-blur-2xl backdrop-saturate-150 lg:flex-row"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -131,7 +131,7 @@ export function Lightbox({ open, items, index, onIndex, onClose, title, eyebrow,
                   type="button"
                   onClick={() => go(-1)}
                   aria-label="Previous"
-                  className="absolute top-1/2 left-2 grid size-12 -translate-y-1/2 place-items-center bg-black/40 transition-colors hover:bg-white hover:text-ink sm:left-4"
+                  className="absolute top-1/2 left-2 grid size-12 -translate-y-1/2 place-items-center rounded-[3px] glass-dark transition-colors hover:bg-white hover:text-ink sm:left-4"
                 >
                   <ChevronLeft className="size-5" />
                 </button>
@@ -139,7 +139,7 @@ export function Lightbox({ open, items, index, onIndex, onClose, title, eyebrow,
                   type="button"
                   onClick={() => go(1)}
                   aria-label="Next"
-                  className="absolute top-1/2 right-2 grid size-12 -translate-y-1/2 place-items-center bg-black/40 transition-colors hover:bg-white hover:text-ink sm:right-4"
+                  className="absolute top-1/2 right-2 grid size-12 -translate-y-1/2 place-items-center rounded-[3px] glass-dark transition-colors hover:bg-white hover:text-ink sm:right-4"
                 >
                   <ChevronRight className="size-5" />
                 </button>
@@ -149,7 +149,7 @@ export function Lightbox({ open, items, index, onIndex, onClose, title, eyebrow,
 
           {/* Info panel */}
           <aside className="shrink-0 border-t border-white/10 bg-ink px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-8 lg:flex lg:w-[380px] lg:flex-col lg:border-t-0 lg:border-l lg:px-10 lg:pt-28 lg:pb-10">
-            {eyebrow && <p className="eyebrow text-crimson">{eyebrow}</p>}
+            {eyebrow && <p className="label text-white/55">{eyebrow}</p>}
             <h3 className="mt-2 text-xl font-semibold tracking-[-0.02em] lg:text-2xl">{title}</h3>
             {description && <p className="mt-2 hidden text-sm leading-relaxed text-white/65 sm:block lg:mt-4">{description}</p>}
             <p className="mt-2 text-xs text-white/60 lg:mt-4" aria-live="polite">
