@@ -38,7 +38,7 @@ export const site = {
    * link, Open Graph tags, sitemap.xml, robots.txt and JSON-LD. This
    * placeholder is used only when VITE_SITE_URL is missing (the build warns).
    */
-  defaultUrl: 'https://www.example.com',
+  defaultUrl: 'https://an-industries-mocha.vercel.app',
 
   address: {
     street: 'Vellanchira, Panavoor',
