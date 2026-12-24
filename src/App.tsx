@@ -2,6 +2,7 @@ import { LazyMotion, MotionConfig } from 'framer-motion';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
+import { WhatsAppPrompt } from './components/WhatsAppPrompt';
 import { EnquiryProvider } from './hooks/useEnquiry';
 import { Contact } from './sections/Contact';
 import { FAQ } from './sections/FAQ';
@@ -34,6 +35,7 @@ export default function App() {
           </main>
           <Footer />
           <FloatingWhatsApp />
+          <WhatsAppPrompt />
         </EnquiryProvider>
       </MotionConfig>
     </LazyMotion>
